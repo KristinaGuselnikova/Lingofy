@@ -3,6 +3,8 @@ import { LEGACY_KEY, userDataKey } from './userStore';
 const USERS_KEY = 'lingofy:users:v1';
 const SESSION_KEY = 'lingofy:session:v1';
 
+export const MIN_PASSWORD_LENGTH = 8;
+
 type UserRecord = { username: string; passwordHash: string; createdAt: string };
 
 export type AuthResult = { ok: true; username: string } | { ok: false; error: string };
@@ -36,7 +38,7 @@ function writeUsers(users: UserRecord[]): boolean {
   }
 }
 
-/** ЗАГЛУШКА: простой хэш для прототипа. Это не защита паролей. */
+/** ЗАГЛУШКА: простой хэш для прототипа. Это не защита паролей (см. SECURITY.md). */
 function mockHash(username: string, password: string): string {
   const text = `${username.toLowerCase()}:${password}`;
   let hash = 5381;
@@ -59,7 +61,9 @@ export function registerUser(rawName: string, password: string): AuthResult {
   if (username.length < 3 || username.length > 24) {
     return fail('Имя должно быть от 3 до 24 символов');
   }
-  if (password.length < 4) return fail('Пароль должен быть не короче 4 символов');
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return fail(`Пароль должен быть не короче ${MIN_PASSWORD_LENGTH} символов`);
+  }
 
   const users = readUsers();
   if (users.some((user) => user.username.toLowerCase() === username.toLowerCase())) {
