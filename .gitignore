@@ -1,0 +1,23 @@
+# Зависимости и сборка (восстанавливаются командами npm)
+node_modules/
+dist/
+build/
+.npm-cache/
+coverage/
+
+# Секреты и локальные настройки: никогда не коммитить
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Логи и мусор системы
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Редакторы
+.idea/
+*.swp

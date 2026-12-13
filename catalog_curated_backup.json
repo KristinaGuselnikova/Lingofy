@@ -1,0 +1,164 @@
+{
+  "words": [
+    {
+      "id": "c-a1-food-apple",
+      "english": "apple",
+      "translation": "яблоко",
+      "level": "A1",
+      "theme": "Еда",
+      "example": "I eat an apple every morning."
+    },
+    {
+      "id": "c-a1-home-house",
+      "english": "house",
+      "translation": "дом",
+      "level": "A1",
+      "theme": "Дом",
+      "example": "Their house is near the park."
+    },
+    {
+      "id": "c-a1-study-book",
+      "english": "book",
+      "translation": "книга",
+      "level": "A1",
+      "theme": "Учёба",
+      "example": "This book is about space."
+    },
+    {
+      "id": "c-a1-nature-dog",
+      "english": "dog",
+      "translation": "собака",
+      "level": "A1",
+      "theme": "Природа",
+      "example": "My dog likes long walks."
+    },
+    {
+      "id": "c-a2-travel-trip",
+      "english": "trip",
+      "translation": "поездка",
+      "level": "A2",
+      "theme": "Путешествия",
+      "example": "We are planning a trip to Italy."
+    },
+    {
+      "id": "c-a2-home-kitchen",
+      "english": "kitchen",
+      "translation": "кухня",
+      "level": "A2",
+      "theme": "Дом",
+      "example": "The kitchen is small but cozy."
+    },
+    {
+      "id": "c-a2-health-healthy",
+      "english": "healthy",
+      "translation": "здоровый",
+      "level": "A2",
+      "theme": "Здоровье",
+      "example": "She keeps a healthy lifestyle."
+    },
+    {
+      "id": "c-a2-nature-weather",
+      "english": "weather",
+      "translation": "погода",
+      "level": "A2",
+      "theme": "Природа",
+      "example": "The weather is sunny today."
+    },
+    {
+      "id": "c-b1-work-schedule",
+      "english": "schedule",
+      "translation": "расписание",
+      "level": "B1",
+      "theme": "Работа",
+      "example": "My schedule is full this week."
+    },
+    {
+      "id": "c-b1-work-deliver",
+      "english": "deliver",
+      "translation": "доставлять",
+      "level": "B1",
+      "theme": "Работа",
+      "example": "They deliver orders within two days."
+    },
+    {
+      "id": "c-b1-work-salary",
+      "english": "salary",
+      "translation": "зарплата",
+      "level": "B1",
+      "theme": "Работа",
+      "example": "She earns a good salary."
+    },
+    {
+      "id": "c-b2-work-reliable",
+      "english": "reliable",
+      "translation": "надёжный",
+      "level": "B2",
+      "theme": "Работа",
+      "example": "He is a reliable colleague."
+    },
+    {
+      "id": "c-b2-tech-significant",
+      "english": "significant",
+      "translation": "значительный",
+      "level": "B2",
+      "theme": "Технологии",
+      "example": "The update brought significant changes."
+    },
+    {
+      "id": "c-b2-health-resilient",
+      "english": "resilient",
+      "translation": "устойчивый",
+      "level": "B2",
+      "theme": "Здоровье",
+      "example": "Children are often more resilient than adults."
+    },
+    {
+      "id": "c-c1-study-meticulous",
+      "english": "meticulous",
+      "translation": "педантичный",
+      "level": "C1",
+      "theme": "Учёба",
+      "example": "She is meticulous about her notes."
+    },
+    {
+      "id": "c-c1-nature-mitigate",
+      "english": "mitigate",
+      "translation": "смягчать",
+      "level": "C1",
+      "theme": "Природа",
+      "example": "New rules may mitigate the damage."
+    },
+    {
+      "id": "c-c1-work-ambiguous",
+      "english": "ambiguous",
+      "translation": "неоднозначный",
+      "level": "C1",
+      "theme": "Работа",
+      "example": "The instructions were ambiguous."
+    },
+    {
+      "id": "c-c2-tech-ubiquitous",
+      "english": "ubiquitous",
+      "translation": "вездесущий",
+      "level": "C2",
+      "theme": "Технологии",
+      "example": "Smartphones are ubiquitous nowadays."
+    },
+    {
+      "id": "c-c2-study-serendipity",
+      "english": "serendipity",
+      "translation": "счастливая случайность",
+      "level": "C2",
+      "theme": "Учёба",
+      "example": "Finding that book was pure serendipity."
+    },
+    {
+      "id": "c-c2-nature-ephemeral",
+      "english": "ephemeral",
+      "translation": "мимолётный",
+      "level": "C2",
+      "theme": "Природа",
+      "example": "The beauty of autumn is ephemeral."
+    }
+  ]
+}
