@@ -1,0 +1,89 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Аудит зависимостей (предупреждение, не блокирует)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Тесты (сценарий, авторизация, smoke)
+        run: npm test
+
+      - name: Сборка
+        run: npm run build -- --base=./
+
+      - name: Артефакт для GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build-and-test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Публикация на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke-published:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверка опубликованной версии
+        env:
+          URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          echo "Проверяем $URL"
+          case "$URL" in
+            https://*) ;;
+            *) echo "Адрес не HTTPS"; exit 1 ;;
+          esac
+          code=000
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o page.html -w '%{http_code}' "$URL" || true)
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          echo "HTTP-код страницы: $code"
+          test "$code" = "200"
+          grep -q 'id="root"' page.html
+          asset=$(grep -o 'src="[^"]*\.js"' page.html | head -1 | sed 's/^src="//; s/"$//')
+          echo "Скрипт приложения: $asset"
+          test -n "$asset"
+          curl -fsS -o /dev/null "${URL%/}/${asset#./}"
+          echo "Опубликованная версия отвечает по HTTPS и отдаёт скрипт приложения"
